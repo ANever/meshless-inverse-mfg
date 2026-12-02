@@ -46,7 +46,7 @@ for n_i, n in enumerate(number_of_steps):
                 point = np.array([i*h - 1])
                 pI[i] = (1-np.exp(gamma*(i*h-T)))*c/gamma
                 I[i] = sol_mes.eval(point,[0],func=1) 
-                dIdt[i] = sol_mes.eval(point,[1],func=1) 
+                dIdt[i] = sol_mes.eval(point,[1],func=1)
             
             for i in range(n):#(n-1):
                 I[i] *= (1+np.random.normal(loc=0.0, scale=noise, size=None))
@@ -64,7 +64,7 @@ for n_i, n in enumerate(number_of_steps):
                 #for i in range(1,n):
                 #    INT[-i-1] = INT[-i] + h * f[-i]
                 #return beta * I / 2 / (1+np.exp(-u)) * (INT - pI - w)
-                return beta[-1] * I[-1] / 2 / (1+np.exp(-u)) * ( - w)
+                return beta[-1] * I[-1] / 2 / (1+np.exp(-u)) * (w)
             
             u = 0
             change = 0.9
